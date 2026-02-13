@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffb3c1" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>For Love - Valentine 2026</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="overlay">
+      <div class="overlay-content">
+        <h2>Ready for your surprise?</h2>
+        <button onclick="startValentine()">Open with Love ❤️</button>
+      </div>
+    </div>
+    <audio id="mySong" loop>
+      <source src="lagu-romantis.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="cursor-glow"></div>
+    <nav class="navbar">
+      <div class="nav-logo">For Love</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#memories-1">Memories</a></li>
+        <li><a href="#message">Message</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <div id="sidebar" class="sidebar">
+      <a href="javascript:void(0)" class="closebtn" onclick="toggleMenu()"
+        >&times;</a
+      >
+      <div class="sidebar-content">
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#memories-1" onclick="toggleMenu()">Memories</a>
+        <a href="#message" onclick="toggleMenu()">Message</a>
+      </div>
+    </div>
+
+    <main class="scroll-container">
+      <section id="home" class="section hero">
+        <div class="hero-content">
+          <h1>Happy Valentine, <span class="highlight">Cantik</span> ❤️</h1>
+          <p class="hero-subtitle">For my one and only.</p>
+          <p class="days-counter">
+            We've been together for <span id="day-number">0</span> days
+          </p>
+        </div>
+      </section>
+
+      <section id="memories-1" class="section memory-page">
+        <h2 class="section-title">Our Memories</h2>
+        <div class="gallery">
+          <div class="photo-item">
+            <img src="foto1.jpg" />
+            <p>Our First Meet</p>
+          </div>
+          <div class="photo-item">
+            <img src="foto2.jpg" />
+            <p>Our Kiss</p>
+          </div>
+          <div class="photo-item">
+            <img src="foto3.jpg" />
+            <p>Us Now</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="memories-2" class="section memory-page">
+        <div class="gallery">
+          <div class="photo-item">
+            <img src="foto4.jpg" />
+            <p>My Pretty</p>
+          </div>
+          <div class="photo-item">
+            <img src="foto5.jpg" />
+            <p>My Cutie</p>
+          </div>
+          <div class="photo-item">
+            <img src="foto6.jpg" />
+            <p>Sexy af ofc</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="message" class="section message-section">
+        <div class="content-wrapper">
+          <h2 class="section-title">My Heart to Yours</h2>
+          <div class="letter-box">
+            <p id="typewriter"></p>
+          </div>
+
+          <div class="interactive-center">
+            <textarea
+              id="replyMsg"
+              placeholder="Kasih aku sweet2 juga dong hehe..."
+            ></textarea>
+            <div class="button-group">
+              <button class="send-wa" onclick="sendToWA()">
+                Send to WhatsApp
+              </button>
+              <div
+                class="spotify-card"
+                onclick="
+                  window.open(
+                    'https://open.spotify.com/playlist/6UdxHMGEpXUIJ8y4sRwVZp?si=b64c68aabd1145ff',
+                    '_blank',
+                  )
+                "
+              >
+                <span>Our Playlist 🎵</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

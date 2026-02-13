@@ -1,0 +1,448 @@
+:root {
+  --primary-pink: #ffb3c1;
+  --deep-pink: #ff4d6d;
+  --text-color: #4a4a4a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: #fffafb;
+  overflow: hidden;
+}
+
+.scroll-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.section {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-family: "Dancing Script";
+  font-size: 1.8rem;
+  color: var(--deep-pink);
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 600;
+  margin-left: 30px;
+  transition: 0.3s;
+  position: relative;
+}
+.nav-links a:hover {
+  color: var(--deep-pink);
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 50%;
+  background: var(--deep-pink);
+  transition: 0.3s;
+  transform: translateX(-50%);
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  justify-content: center;
+  background:
+    linear-gradient(rgba(255, 179, 193, 0.6), rgba(255, 179, 193, 0.6)),
+    url("foto_utama.jpg") center/cover no-repeat;
+  text-align: center;
+}
+.hero h1 {
+  font-family: "Dancing Script";
+  font-size: 4rem;
+  color: var(--deep-pink);
+}
+.highlight {
+  color: #ffffff;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  font-style: italic;
+}
+.hero-subtitle {
+  color: #8a1d35;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* GALLERY */
+.memory-page {
+  justify-content: center;
+}
+.section-title {
+  font-family: "Dancing Script";
+  font-size: 3rem;
+  color: var(--deep-pink);
+  margin-bottom: 20px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 90%;
+  max-width: 1100px;
+}
+.photo-item {
+  background: white;
+  padding: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+.photo-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* MESSAGE - MELEBAR & PAS DI LAYAR */
+.message-section {
+  background: #ffe5ec;
+  padding-top: 90px;
+  justify-content: flex-start;
+}
+.content-wrapper {
+  width: 90%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letter-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  line-height: 1.7;
+  font-style: italic;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  width: 100%;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+.letter-box::-webkit-scrollbar {
+  width: 5px;
+}
+.letter-box::-webkit-scrollbar-thumb {
+  background: var(--primary-pink);
+  border-radius: 10px;
+}
+
+.interactive-center {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+textarea {
+  width: 100%;
+  max-width: 600px;
+  height: 70px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--primary-pink);
+  resize: none;
+  outline: none;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+  justify-content: center;
+}
+.send-wa,
+.spotify-card {
+  flex: 1;
+  max-width: 280px;
+  padding: 12px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  border: none;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.send-wa {
+  background: var(--deep-pink);
+  color: white;
+}
+.spotify-card {
+  background: #191414;
+  color: #1db954;
+}
+
+/* MOBILE */
+/* GANTI DENGAN INI */
+@media (max-width: 600px) {
+  .nav-links,
+  .hamburger {
+    display: none;
+  }
+
+  .navbar {
+    /* env(...) memastikan tidak tertutup Dynamic Island iPhone */
+    padding-top: calc(env(safe-area-inset-top) + 10px);
+    padding-bottom: 15px;
+    justify-content: center;
+  }
+
+  /* Menggunakan dvh agar pas dengan tinggi layar iPhone yang dinamis */
+  .section {
+    height: 100dvh;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .gallery {
+    display: block;
+    width: 90%;
+  }
+
+  .photo-item {
+    /* Agar tidak terlalu mepet ke bawah, pakai 85dvh */
+    height: 85dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    border-radius: 20px;
+  }
+
+  .photo-item img {
+    height: 50dvh;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+
+  .letter-box {
+    max-height: 35dvh;
+    padding: 20px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .send-wa,
+  .spotify-card {
+    max-width: 100%;
+    width: 100%;
+    padding: 15px;
+  }
+}
+
+/* SIDEBAR */
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  right: 0;
+  background: var(--deep-pink);
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+.sidebar a {
+  padding: 15px 30px;
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: white;
+  display: block;
+}
+.closebtn {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 36px;
+  color: white;
+}
+/* Efek Hati Jatuh */
+.heart-drop {
+  position: fixed;
+  top: -10vh;
+  font-size: 20px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Animasi Floating pada Tombol Spotify & WA agar lebih interaktif */
+.send-wa,
+.spotify-card {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Feedback saat tombol ditekan di iPhone */
+.send-wa:active,
+.spotify-card:active {
+  transform: scale(0.9);
+  transition: 0.1s;
+}
+
+#typewriter::after {
+  content: "|";
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 179, 193, 0.3) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0; /* Supaya dia ada di belakang teks agar tidak silau */
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+/* Efek memudar untuk elemen yang di-scroll */
+.photo-item,
+.section-title {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease-out;
+}
+
+.photo-item.appear,
+.section-title.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffb3c1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.overlay-content {
+  text-align: center;
+  color: white;
+  font-family: "Dancing Script", cursive;
+}
+
+.overlay-content button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.days-counter {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  color: #ffffff;
+  background: rgba(255, 77, 109, 0.3);
+  padding: 5px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  backdrop-filter: blur(5px);
+}
+
+#day-number {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
